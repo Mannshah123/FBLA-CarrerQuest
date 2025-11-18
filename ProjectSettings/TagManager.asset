@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - Box
+  - NPC1
   layers:
   - Default
   - TransparentFX
