@@ -14,7 +14,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void Awake()
     {
-        // animator = GetComponent<Animator>();
+        animator = GetComponent<Animator>();
     }
 
     void Start()
@@ -38,6 +38,8 @@ public class PlayerMovement : MonoBehaviour
             if (input != Vector2.zero)
             {
                 Vector3 targetPos = transform.position + new Vector3(input.x, input.y);
+                animator.SetFloat("moveX", input.x);
+                animator.SetFloat("moveY", input.y);
 
                 // Check if there is a box next to the player
                 if (IsBoxNextToPlayer(input))
@@ -59,6 +61,7 @@ public class PlayerMovement : MonoBehaviour
                 }
             }
         }
+        animator.SetBool("isMoving", isMoving);
     }
 
     private IEnumerator MoveToPosition(Vector3 targetPos)
